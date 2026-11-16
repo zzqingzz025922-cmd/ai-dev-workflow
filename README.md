@@ -4,26 +4,53 @@
 
 ## 当前内容
 
+### 提示词
+
 - [项目建设提示词](prompts/project-init.md) 用于建立项目目录、产品事实文档、开发任务规格、工程规则和 Git 协作基础。
+
+### 工作流
+
+- [用户故事、体验设计分析与优先级](workflows/product-ux-workflow.md) 与 AI 一起梳理用户故事，从产品经理和体验设计师两个视角分析需求，并讨论 P0–P2 优先级，确认后写入 `docs/facts/`。
+- [技术选型与架构设计](workflows/technical-solution-workflow.md) 判断项目类型（交互 Demo、MVP、正式产品），用通俗语言讨论技术选型、整体架构和数据结构，确认后写入 `docs/facts/`。
+- [开发里程碑规划](workflows/development-milestones-workflow.md) 根据优先级和技术依赖确定开发顺序，拆分成可验证的里程碑，确认后写入 `docs/Spec/milestones.md`。
 
 ```text
 ai-dev-workflow/
 ├── README.md
-└── prompts/
-    └── project-init.md
+├── prompts/
+│   └── project-init.md
+└── workflows/
+    ├── product-ux-workflow.md
+    ├── technical-solution-workflow.md
+    └── development-milestones-workflow.md
 ```
 
 ## 使用方法
 
-1. 打开 `prompts/project-init.md`，复制完整内容。
-2. 在准备建立的新项目目录中启动 AI 编程工具，将提示词发送给它。
-3. 查看生成的文件、引用、目录结构和 Git 状态，再继续讨论产品与开发任务。
+建议按下面的顺序使用，每一步完成并经你确认后再进入下一步。
+
+| 顺序 | 文件 | 目的 | 主要产出 |
+|---|---|---|---|
+| 1 | `prompts/project-init.md` | 建立项目目录与协作规则 | 目录结构、`AGENTS.md`、`docs/工程规则.md`、`src/` Git 仓库 |
+| 2 | `workflows/product-ux-workflow.md` | 梳理用户故事、体验分析和优先级 | `docs/facts/user-stories.md`、按需 `docs/facts/ux-decisions.md` |
+| 3 | `workflows/technical-solution-workflow.md` | 确定技术方案与架构 | `docs/facts/technical-solution.md`、按需 `docs/facts/database-schema.md` |
+| 4 | `workflows/development-milestones-workflow.md` | 制定开发里程碑 | `docs/Spec/milestones.md` |
+
+每一步的操作方式相同：
+
+1. 打开对应文件，复制完整内容。
+2. 在项目目录中启动 AI 编程工具，将内容发送给它。
+3. 按提示逐步讨论并确认，查看生成或更新的文件，再进入下一步。
+
+第 2–4 步依赖第 1 步建立的 `AGENTS.md` 和 `docs/` 目录，请先完成项目建设。这些工作流都只负责讨论与确认，不会直接开始功能开发。
+
+其中的多 Agent 分工（产品经理、UX 研究员、UI 设计师、前端开发等）取决于所用工具是否已安装对应 Agent。不支持时，工作流会由主 Agent 按相同职责分阶段完成。
 
 也可以在工具能够访问本仓库时发送以下指令。
 
 > 请读取 ai-dev-workflow 仓库中的 prompts/project-init.md，按照其中的规范初始化当前项目。先检查已有文件，保留已有内容，复用职责相同的文件。完成后展示实际文件、目录结构以及本地 Git 和远端连接状态，等待我继续讨论产品。
 
-## 提示词涵盖的内容
+## 项目建设提示词涵盖的内容
 
 1. `docs/facts/` 保存已经确认的产品事实。
 2. `docs/Spec/` 记录每次开发任务的规格和验收条件。
@@ -32,7 +59,7 @@ ai-dev-workflow/
 5. `README.md` 与 `AGENTS.md` 提供人和 AI 的阅读入口。
 6. Git 与远端仓库配置遵循实际状态和用户授权。
 
-提示词中的项目目录结构用于初始化目标产品项目。本仓库用于保存提示词。按该提示词建立的产品项目中，`src/` 的 Git 提交仅覆盖该目录，根目录管理文件与 `docs/` 需要单独保存、备份。
+项目建设提示词中的目录结构用于初始化目标产品项目。本仓库用于保存提示词。按该提示词建立的产品项目中，`src/` 的 Git 提交仅覆盖该目录，根目录管理文件与 `docs/` 需要单独保存、备份。
 
 ## 内容来源与维护
 
