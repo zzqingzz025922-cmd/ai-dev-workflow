@@ -31,7 +31,7 @@ ai-dev-workflow/
 
 | 顺序 | 文件 | 目的 | 主要产出 |
 |---|---|---|---|
-| 1 | `prompts/project-init.md` | 建立项目目录与协作规则 | 目录结构、`AGENTS.md`、`docs/工程规则.md`、`src/` Git 仓库 |
+| 1 | `prompts/project-init.md` | 建立项目目录与协作规则 | 目录结构、`AGENTS.md`、`docs/工程规则.md`、项目根目录 Git 仓库 |
 | 2 | `workflows/product-ux-workflow.md` | 梳理用户故事、体验分析和优先级 | `docs/facts/user-stories.md`、按需 `docs/facts/ux-decisions.md` |
 | 3 | `workflows/technical-solution-workflow.md` | 确定技术方案与架构 | `docs/facts/technical-solution.md`、按需 `docs/facts/database-schema.md` |
 | 4 | `workflows/development-milestones-workflow.md` | 制定开发里程碑 | `docs/Spec/milestones.md` |
@@ -55,14 +55,14 @@ ai-dev-workflow/
 1. `docs/facts/` 保存已经确认的产品事实。
 2. `docs/Spec/` 记录每次开发任务的规格和验收条件。
 3. `docs/工程规则.md` 统一维护工程规则。
-4. `src/` 存放应用源码，并作为独立 Git 仓库。
+4. `src/` 存放应用源码；根目录 `.git/` 统一追踪源码、产品文档和协作规则。
 5. `README.md` 与 `AGENTS.md` 提供人和 AI 的阅读入口。
 6. Git 与远端仓库配置遵循实际状态和用户授权。
 
-项目建设提示词中的目录结构用于初始化目标产品项目。本仓库用于保存提示词。按该提示词建立的产品项目中，`src/` 的 Git 提交仅覆盖该目录，根目录管理文件与 `docs/` 需要单独保存、备份。
+项目建设提示词中的目录结构用于初始化目标产品项目。本仓库用于保存提示词。新建产品项目采用根目录单一 Git 仓库，统一管理代码、`docs/` 与协作规则；`public/` 按技术栈决定是否创建。已存在的 `src/.git/` 嵌套仓库必须先保护历史和未提交改动，迁移前需用户确认。设计 A/B 方案时分别保留固定提交和实验分支，合并 `main` 与部署上线仍需用户授权。
 
 ## 内容来源与维护
 
-`prompts/project-init.md` 保存自「总结图片内容」对话中已整理的《项目建设提示词》文字版，保留完整正文、六个章节与目录结构。
+`prompts/project-init.md` 源于「总结图片内容」对话整理的《项目建设提示词》，现根据后续决定调整为根目录单一 Git 仓库，保留六个职责章节。
 
 后续根据实际使用反馈维护内容，通过 Git 提交记录变更。
