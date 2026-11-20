@@ -8,11 +8,15 @@
 
 - [项目建设提示词](prompts/project-init.md) 用于建立项目目录、产品事实文档、开发任务规格、工程规则和 Git 协作基础。
 
-### 工作流
+### 主工作流
 
 - [用户故事、体验设计分析与优先级](workflows/product-ux-workflow.md) 与 AI 一起梳理用户故事，从产品经理和体验设计师两个视角分析需求，并讨论 P0–P2 优先级，确认后写入 `docs/facts/`。
 - [技术选型与架构设计](workflows/technical-solution-workflow.md) 判断项目类型（交互 Demo、MVP、正式产品），用通俗语言讨论技术选型、整体架构和数据结构，确认后写入 `docs/facts/`。
 - [开发里程碑规划](workflows/development-milestones-workflow.md) 根据优先级和技术依赖确定开发顺序，拆分成可验证的里程碑，确认后写入 `docs/Spec/milestones.md`。
+
+### 辅助工作流（按需触发）
+
+- [项目工程结构与 Git 协作审计](workflows/project-audit-workflow.md)：首次接入旧项目、Git/远端异常、重大工程迁移前，检查目录、工程文档、Git 历史、实验分支及 GitHub 同步。默认只读，输出证据与风险分级；修复须经用户授权。**不进行 UI/UX 设计规范或一般代码质量审查。**
 
 ```text
 ai-dev-workflow/
@@ -22,7 +26,8 @@ ai-dev-workflow/
 └── workflows/
     ├── product-ux-workflow.md
     ├── technical-solution-workflow.md
-    └── development-milestones-workflow.md
+    ├── development-milestones-workflow.md
+    └── project-audit-workflow.md
 ```
 
 ## 使用方法
@@ -42,7 +47,13 @@ ai-dev-workflow/
 2. 在项目目录中启动 AI 编程工具，将内容发送给它。
 3. 按提示逐步讨论并确认，查看生成或更新的文件，再进入下一步。
 
-第 2–4 步依赖第 1 步建立的 `AGENTS.md` 和 `docs/` 目录，请先完成项目建设。这些工作流都只负责讨论与确认，不会直接开始功能开发。
+第 2–4 步依赖第 1 步建立的 `AGENTS.md` 和 `docs/` 目录，请先完成项目建设。这些主工作流都只负责讨论与确认，不会直接开始功能开发。
+
+辅助审计**不属于主流程必经步骤**。已有项目首次接入标准规范、出现 Git/同步异常或计划重大结构调整时，可以在 Codex 打开项目根目录并发送：
+
+> 请读取 ai-dev-workflow 仓库的 workflows/project-audit-workflow.md，对当前项目执行一次工程结构与 Git 协作审计。默认只读，只输出报告与修复建议，不要修改任何文件或 Git 历史。
+
+简单日常任务或 A/B 方案切换只需轻量 Git 检查，无须每次执行完整审计。
 
 其中的多 Agent 分工（产品经理、UX 研究员、UI 设计师、前端开发等）取决于所用工具是否已安装对应 Agent。不支持时，工作流会由主 Agent 按相同职责分阶段完成。
 
